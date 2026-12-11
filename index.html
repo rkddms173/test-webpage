@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 공공기관 실무자를 위한 생성형 AI 활용 실무 과정</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard 및 Inter 웹폰트 로드 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#061124',
+                            900: '#0A192F',
+                            800: '#112240',
+                            700: '#1D3557',
+                        },
+                        brand: {
+                            blue: '#1E40AF',
+                            accent: '#2563EB',
+                            light: '#EFF6FF',
+                            amber: '#D97706',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(10, 25, 47, 0.06)',
+                        'card': '0 10px 30px -5px rgba(10, 25, 47, 0.08)',
+                        'cta': '0 10px 25px -5px rgba(37, 99, 235, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 기본 스타일 및 커스텀 유틸리티 */
+        body {
+            font-family: 'Pretendard', 'Inter', sans-serif;
+            color: #1E293B;
+            background-color: #F8FAFC;
+            word-break: keep-all;
+        }
+        
+        /* 아코디언 부드러운 전환 효과 */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out;
+        }
+        .accordion-content.active {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        /* 히어로 섹션 은은한 배경 패턴 */
+        .hero-pattern {
+            background-color: #0A192F;
+            background-image: 
+                radial-gradient(at 85% 15%, rgba(37, 99, 235, 0.22) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(29, 53, 87, 0.45) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- =====================================================================
+         [관리자 설정 영역] 
+         추후 교육 일정, 문의처, 공식 신청 URL 등을 아래 JavaScript CONFIG 객체에서 
+         수정하면 페이지 전체에 자동으로 반영됩니다.
+    ====================================================================== -->
+    <script>
+        const COURSE_CONFIG = {
+            // 기본 교육 정보 (제공된 원본 자료 기반)
+            title: "2026 공공기관 실무자를 위한 생성형 AI 활용 실무 과정",
+            subtitle: "행정·기획·홍보·민원 업무의 반복 작업을 줄이고, 문서 작성과 데이터 정리 속도를 높이는 실습 중심 실무 과정",
+            organizer: "한국공공디지털교육원",
+            department: "공공AI교육운영팀",
+            
+            // 일정 및 운영 정보
+            recruitmentPeriod: "2026년 4월 1일(수) ~ 4월 24일(금) 18:00 마감",
+            courseSchedule: "2026년 5월 13일(수) ~ 5월 14일(목) / 총 2일 (14시간)",
+            courseTime: "1일차 09:30~17:30 (7시간) / 2일차 09:30~17:30 (7시간)",
+            location: "서울 중구 세종대로 교육센터 3층 제2강의실 (오프라인 집합교육)",
+            targetAudience: "공공기관·지자체·산하기관 재직자 (행정, 기획, 홍보, 인사, 민원 담당자)",
+            capacity: "선착순 30명 (기관별 최대 3명 권장)",
+            fee: "1인당 280,000원 (교재, 실습 예제 파일, 중식 포함)",
+            
+            // 문의처 및 링크 (원본 자료 기준 - 미제공 항목은 빈 값 또는 명시적 표기)
+            contactEmail: "ai-edu@kpdi-example.or.kr",
+            contactPhone: "02-0000-1234",
+            contactHours: "평일 09:30 ~ 17:30 (점심시간 12:00 ~ 13:00 제외)",
+            
+            // [중요] 공식 신청 URL (자료 내 명시된 확정 URL이 없을 경우 빈 문자열("") 유지)
+            // 추후 URL 확정 시 아래 따옴표 안에 주소를 입력하면 즉시 연결됩니다. (예: "https://...")
+            applyUrl: "", 
+            applyStatusNote: "공식 온라인 신청 링크 미등록 (추후 안내 또는 운영팀 문의)",
+            privacyPolicyNote: "개인정보 처리방침 안내 별도 제공 예정 (정보 확인 필요)"
+        };
+    </script>
+
+    <!-- 1. 상단 고정 내비게이션 (Header) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- 로고 / 기관명 -->
+                <a href="#top" class="flex items-center space-x-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold shadow-md group-hover:bg-blue-500 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-medium text-blue-300 tracking-wider">한국공공디지털교육원</span>
+                        <span class="text-sm sm:text-base font-bold text-white tracking-tight">공공 생성형 AI 실무 과정</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">교육 소개</a>
+                    <a href="#schedule" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">일정 및 안내</a>
+                    <a href="#curriculum" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">커리큘럼</a>
+                    <a href="#outcomes" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">기대 효과</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">자주 묻는 질문</a>
+                    <button type="button" onclick="handleApplyClick()" class="ml-2 inline-flex items-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md transition-all cursor-pointer">
+                        <span>교육 신청하기</span>
+                        <svg class="ml-1.5 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                </nav>
+
+                <!-- 모바일 햄버거 버튼 -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" class="p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="icon-menu-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 내비게이션 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-800 border-b border-white/10 px-4 pt-2 pb-6 space-y-1 shadow-xl">
+            <a href="#about" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/10">교육 소개</a>
+            <a href="#schedule" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/10">일정 및 신청 안내</a>
+            <a href="#curriculum" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/10">교육 커리큘럼</a>
+            <a href="#outcomes" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/10">기대 효과 및 결과물</a>
+            <a href="#faq" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/10">자주 묻는 질문 (FAQ)</a>
+            <div class="pt-3">
+                <button type="button" onclick="handleApplyClick()" class="w-full flex items-center justify-center px-5 py-3.5 rounded-xl text-base font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-lg">
+                    교육 신청하기
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 메인 화면 (Hero Section) -->
+    <section id="top" class="hero-pattern pt-28 pb-20 sm:pt-36 sm:pb-28 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl">
+                <!-- 상단 배지 -->
+                <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                    <span>한국공공디지털교육원 주관 · 실습 70% 집중 과정</span>
+                </div>
+
+                <!-- 메인 타이틀 -->
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
+                    2026 공공기관 실무자를 위한<br class="hidden sm:inline" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-blue-100 to-white">생성형 AI 활용 실무 과정</span>
+                </h1>
+
+                <!-- 핵심 소개 문구 -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl">
+                    행정·기획·홍보·민원 업무의 불필요한 반복 작업을 줄이고, 보고서 초안 작성부터 자료 요약, 민원 응대 문안, 데이터 정리까지 현업 속도를 획기적으로 높이는 <strong class="text-white font-semibold">실전형 공공 직무 교육</strong>입니다.
+                </p>
+
+                <!-- CTA 버튼 그룹 -->
+                <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 mb-12">
+                    <button type="button" onclick="handleApplyClick()" class="inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-cta transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        <span>교육 신청 바로가기</span>
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                    <a href="#curriculum" class="inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 transition-all">
+                        <span>2일 완성 커리큘럼 보기</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 핵심 요약 정보 카드 바 (4단 그리드) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-white/10">
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-5">
+                    <div class="flex items-center space-x-2 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        <span>교육 일정</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-white">2026. 5. 13.(수) ~ 5. 14.(목)</p>
+                    <p class="text-xs text-slate-400 mt-1">총 2일, 14시간 (09:30~17:30)</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-5">
+                    <div class="flex items-center space-x-2 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        <span>교육 대상</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-white">공공기관·지자체·산하기관 재직자</p>
+                    <p class="text-xs text-slate-400 mt-1">행정, 기획, 홍보, 인사, 민원 담당자</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-5">
+                    <div class="flex items-center space-x-2 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        <span>교육 장소</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-white">서울 중구 세종대로 교육센터</p>
+                    <p class="text-xs text-slate-400 mt-1">3층 제2강의실 (오프라인 집합교육)</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-5">
+                    <div class="flex items-center space-x-2 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>모집 인원 및 비용</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-white">선착순 30명 / 280,000원</p>
+                    <p class="text-xs text-slate-400 mt-1">교재, 실습 예제 파일, 중식 포함</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 교육 소개 (필요성, 목적, 차별화 요소, 추천 대상) -->
+    <section id="about" class="py-20 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 섹션 헤더 -->
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-sm font-bold text-blue-600 tracking-wider uppercase">Course Overview</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    단순 도구 소개를 넘어,<br class="sm:hidden" /> 공공 실무에 바로 쓰는 AI 역량
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                    공공 행정 현장의 문서 양식과 보안 기준에 맞춰 기획된 실습 중심 교육으로, 교육 수료 다음 날부터 즉시 적용 가능한 실무 프롬프트와 업무 템플릿을 완성합니다.
+                </p>
+            </div>
+
+            <!-- 핵심 차별화 요소 4가지 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- 특징 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-blue-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">공공기관 맞춤형 예제</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        일반 기업용이 아닌 공문서, 보고서, 보도자료, 민원 응대 등 실제 공공 행정 업무 시나리오를 기반으로 예제를 구성했습니다.
+                    </p>
+                </div>
+
+                <!-- 특징 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-blue-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-navy-800 text-white flex items-center justify-center mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">실습 비중 70% 집중</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        듣기만 하는 이론 강의가 아닙니다. 전체 시간의 70%를 직접 프롬프트를 작성하고 결과물을 수정하는 참여형 실습으로 운영합니다.
+                    </p>
+                </div>
+
+                <!-- 특징 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-blue-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">보안·저작권·윤리 수칙</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        공공기관 직원이 반드시 준수해야 할 개인정보 및 비공개 자료 입력 금지 원칙, 저작권·환각(Hallucination) 검증 기준을 함께 다룹니다.
+                    </p>
+                </div>
+
+                <!-- 특징 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-blue-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-navy-800 text-white flex items-center justify-center mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" /></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">현업 즉시 적용 템플릿</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        교육 과정에서 본인의 실제 부서 업무를 기준으로 프롬프트 세트를 직접 설계하여, 수료 후 곧바로 재사용할 수 있도록 지원합니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 교육 목적 및 추천 대상 박스 -->
+            <div class="bg-navy-900 rounded-3xl p-8 sm:p-10 text-white shadow-card">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="inline-block px-3 py-1 rounded-md bg-blue-500/20 text-blue-300 text-xs font-bold mb-3">TARGET & PURPOSE</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold leading-snug mb-4">
+                            이런 고민을 가진 공공기관 실무자께 추천합니다
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            AI 도구를 처음 접하시는 분도 기초 프롬프트 구조부터 단계별로 실습하므로 부담 없이 참여하실 수 있습니다.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start space-x-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+                            <p class="text-sm text-slate-200 leading-relaxed">방대한 회의록, 정책 자료, 법령·지침 문서를 빠르게 요약하고 핵심을 추출해야 하는 담당자</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start space-x-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+                            <p class="text-sm text-slate-200 leading-relaxed">사업계획서, 결과보고서, 보도자료, 행사 안내문 초안 작성 시간을 단축하고 싶은 실무자</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start space-x-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+                            <p class="text-sm text-slate-200 leading-relaxed">반복적인 민원 질의 응대 문안과 표준 FAQ 안내문을 체계적으로 정리하고 싶은 민원·행정 담당자</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start space-x-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+                            <p class="text-sm text-slate-200 leading-relaxed">비식별화된 공공 통계·설문 데이터를 정리하고 표·시각화 요약 자료를 만들고 싶은 기획 담당자</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 교육 일정 및 신청 안내 -->
+    <section id="schedule" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-sm font-bold text-blue-600 tracking-wider uppercase">Schedule & Registration</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    교육 일정 및 신청 안내
+                </h2>
+                <p class="mt-3 text-base text-slate-600">
+                    선착순 30명 정원으로 운영되며, 원활한 실습을 위해 기관별 최대 3명 신청을 권장합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 좌측: 상세 운영 개요 테이블 카드 -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-soft overflow-hidden">
+                    <div class="bg-navy-900 px-6 py-4 flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-bold text-white">과정 운영 상세 정보</h3>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded bg-blue-600 text-white">오프라인 집합교육</span>
+                    </div>
+                    <div class="divide-y divide-slate-100">
+                        <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                            <span class="w-32 flex-shrink-0 text-sm font-bold text-navy-800">주관 기관</span>
+                            <span class="text-sm sm:text-base text-slate-700">한국공공디지털교육원 (공공AI교육운영팀)</span>
+                        </div>
+                        <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 bg-blue-50/40">
+                            <span class="w-32 flex-shrink-0 text-sm font-bold text-blue-700">모집 기간</span>
+                            <span class="text-sm sm:text-base font-semibold text-navy-900">2026년 4월 1일(수) ~ 4월 24일(금) 18:00 마감</span>
+                        </div>
+                        <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <span class="w-32 flex-shrink-0 text-sm font-bold text-navy-800">교육 일정</span>
+                            <div class="text-sm sm:text-base text-slate-700">
+                                <p class="font-semibold text-navy-900">2026년 5월 13일(수) ~ 5월 14일(목) / 총 2일 (14시간)</p>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">· 1일차: 09:30 ~ 17:30 (7시간) / 2일차: 09:30 ~ 17:30 (7시간)</p>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <span class="w-32 flex-shrink-0 text-sm font-bold text-navy-800">교육 장소</span>
+                            <div class="text-sm sm:text-base text-slate-700">
+                                <p class="font-medium text-navy-900">서울 중구 세종대로 교육센터 3층 제2강의실</p>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">※ 오프라인 집합교육으로 진행 (세부 약도 및 주차 안내는 대상자 확정 후 개별 통보)</p>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                            <span class="w-32 flex-shrink-0 text-sm font-bold text-navy-800">모집 인원</span>
+                            <span class="text-sm sm:text-base text-slate-700">선착순 30명 <span class="text-slate-500 text-sm">(기관별 최대 3명 권장)</span></span>
+                        </div>
+                        <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <span class="w-32 flex-shrink-0 text-sm font-bold text-navy-800">참가 비용</span>
+                            <div class="text-sm sm:text-base text-slate-700">
+                                <p class="font-bold text-navy-900">1인당 280,000원</p>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">교재, 실습 예제 파일, 중식 포함 (결제 및 계산서 발행 세부 절차는 확정 후 안내)</p>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <span class="w-32 flex-shrink-0 text-sm font-bold text-navy-800">필수 준비물</span>
+                            <span class="text-sm sm:text-base text-slate-700">개인 노트북 지참 권장 <span class="text-xs sm:text-sm text-slate-500">(미지참 시 대여 가능 여부 사전 문의 필요)</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 신청 절차 및 유의사항 카드 -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+                    <!-- 신청 절차 스텝 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-soft">
+                        <h3 class="text-lg font-bold text-navy-900 mb-5 flex items-center">
+                            <span class="w-1.5 h-5 bg-blue-600 rounded-full mr-2.5"></span>
+                            교육 신청 절차
+                        </h3>
+                        <ol class="relative border-l-2 border-blue-100 ml-3 space-y-6">
+                            <li class="ml-6">
+                                <span class="absolute -left-3.5 flex items-center justify-center w-7 h-7 bg-blue-600 rounded-full text-white text-xs font-bold ring-4 ring-white">1</span>
+                                <h4 class="text-sm sm:text-base font-bold text-navy-900">온라인 신청서 접수</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">모집 기간(4.1 ~ 4.24) 내 공식 신청 경로를 통해 수강 신청서 제출</p>
+                            </li>
+                            <li class="ml-6">
+                                <span class="absolute -left-3.5 flex items-center justify-center w-7 h-7 bg-blue-600 rounded-full text-white text-xs font-bold ring-4 ring-white">2</span>
+                                <h4 class="text-sm sm:text-base font-bold text-navy-900">선착순 검토 및 대상자 확정 통보</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">기관별 권장 인원 및 선착순 기준 확인 후 개별 안내 발송</p>
+                            </li>
+                            <li class="ml-6">
+                                <span class="absolute -left-3.5 flex items-center justify-center w-7 h-7 bg-blue-600 rounded-full text-white text-xs font-bold ring-4 ring-white">3</span>
+                                <h4 class="text-sm sm:text-base font-bold text-navy-900">교육비 납부 및 사전 준비 안내</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">계산서 발행·납부 완료 및 실습 환경 사전 점검 안내</p>
+                            </li>
+                            <li class="ml-6">
+                                <span class="absolute -left-3.5 flex items-center justify-center w-7 h-7 bg-navy-800 rounded-full text-white text-xs font-bold ring-4 ring-white">4</span>
+                                <h4 class="text-sm sm:text-base font-bold text-navy-900">오프라인 집합교육 참석 및 수료</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">5월 13일~14일 2일간 전 과정 이수 후 수료증 발급</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- 중요 유의사항 박스 -->
+                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-6">
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-bold text-amber-900 mb-1.5">신청 및 수강 시 유의사항</h4>
+                                <ul class="text-xs sm:text-sm text-amber-800 space-y-1.5 list-disc list-inside">
+                                    <li>실습 진행 시 <strong>기관 내부 비공개 문서나 개인정보는 절대 입력하지 않으며</strong>, 교육원에서 제공하는 비식별 예제 자료를 사용합니다.</li>
+                                    <li>선착순 30명 마감 시 조기 종료될 수 있으며, 취소 및 환불 규정은 운영팀 문의를 통해 확인해 주시기 바랍니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 교육 커리큘럼 (모듈별 탭 & 상세 시간표) -->
+    <section id="curriculum" class="py-20 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="text-sm font-bold text-blue-600 tracking-wider uppercase">Curriculum</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    2일 완성 실전 교육 커리큘럼
+                </h2>
+                <p class="mt-3 text-base text-slate-600">
+                    기초 프롬프트 설계부터 보고서·민원·데이터 처리 및 나만의 업무 템플릿 완성까지 6개 핵심 모듈로 구성됩니다.
+                </p>
+            </div>
+
+            <!-- 일자 필터 탭 버튼 -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" role="tablist" aria-label="교육 일자별 커리큘럼 필터">
+                <button type="button" onclick="filterCurriculum('all')" id="tab-all" role="tab" aria-selected="true" class="curr-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-navy-900 text-white shadow-sm cursor-pointer">
+                    전체 과정 보기 (총 14시간)
+                </button>
+                <button type="button" onclick="filterCurriculum('day1')" id="tab-day1" role="tab" aria-selected="false" class="curr-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                    1일차: 기초·문서·요약 (5/13)
+                </button>
+                <button type="button" onclick="filterCurriculum('day2')" id="tab-day2" role="tab" aria-selected="false" class="curr-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                    2일차: 민원·데이터·자동화 (5/14)
+                </button>
+            </div>
+
+            <!-- 커리큘럼 모듈 리스트 -->
+            <div class="space-y-8">
+                <!-- 1일차 블록 -->
+                <div id="block-day1" class="curriculum-block">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-navy-900 text-white px-6 py-4 rounded-t-2xl">
+                        <div class="flex items-center space-x-3">
+                            <span class="px-3 py-1 rounded-lg bg-blue-600 text-xs font-extrabold">DAY 01</span>
+                            <h3 class="text-lg sm:text-xl font-bold">2026년 5월 13일(수) · 09:30 ~ 17:30 (7시간)</h3>
+                        </div>
+                        <span class="text-xs sm:text-sm text-blue-200 mt-1 sm:mt-0">AI 활용 원칙 · 프롬프트 구조화 · 공문서 및 보고서 작성</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 p-6 rounded-b-2xl border-x border-b border-slate-200">
+                        <!-- 모듈 1 -->
+                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">MODULE 01</span>
+                                    <span class="text-xs font-medium text-slate-500">09:30 ~ 11:30 (2시간)</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-navy-900 mb-3">생성형 AI 이해와 공공기관 활용 원칙</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 mb-5">
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>생성형 AI의 작동 원리와 행정 활용 범위</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>환각(Hallucination) 현상 이해 및 팩트체크 기준</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>공공기관 보안·개인정보·저작권 필수 유의사항</li>
+                                </ul>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <span class="text-xs font-bold text-navy-800 block mb-1">실습 및 기대 결과물</span>
+                                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">부서 업무별 AI 적용 가능/제한 영역 자가 진단표 작성</p>
+                            </div>
+                        </div>
+
+                        <!-- 모듈 2 -->
+                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">MODULE 02</span>
+                                    <span class="text-xs font-medium text-slate-500">12:30 ~ 15:00 (2.5시간)</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-navy-900 mb-3">실무 프롬프트 설계 및 문서 초안 작성</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 mb-5">
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>역할·맥락·조건·출력형식 기반 프롬프트 구조화</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>사업계획서 및 결과보고서 목차·초안 도출</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>보도자료, 행사 안내문, 공문서 문체 다듬기</li>
+                                </ul>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <span class="text-xs font-bold text-navy-800 block mb-1">실습 및 기대 결과물</span>
+                                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">공공 행정 표준 보고서 초안 및 보도자료 문안 완성</p>
+                            </div>
+                        </div>
+
+                        <!-- 모듈 3 -->
+                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">MODULE 03</span>
+                                    <span class="text-xs font-medium text-slate-500">15:00 ~ 17:30 (2.5시간)</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-navy-900 mb-3">회의록·정책자료 요약 및 핵심 추출</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 mb-5">
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>장문 회의록의 안건별 결정사항·후속조치 정리</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>정책 연구보고서 및 법령·지침 핵심 비교 요약</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>보고 대상(결재권자·실무자)별 요약 분량 조절</li>
+                                </ul>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <span class="text-xs font-bold text-navy-800 block mb-1">실습 및 기대 결과물</span>
+                                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">1페이지 핵심 요약 보고서 및 회의 결과 정리본</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2일차 블록 -->
+                <div id="block-day2" class="curriculum-block">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-navy-800 text-white px-6 py-4 rounded-t-2xl">
+                        <div class="flex items-center space-x-3">
+                            <span class="px-3 py-1 rounded-lg bg-blue-500 text-xs font-extrabold">DAY 02</span>
+                            <h3 class="text-lg sm:text-xl font-bold">2026년 5월 14일(목) · 09:30 ~ 17:30 (7시간)</h3>
+                        </div>
+                        <span class="text-xs sm:text-sm text-blue-200 mt-1 sm:mt-0">민원 응대 문안 · 데이터 정리 · 나만의 업무 템플릿 구축</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 p-6 rounded-b-2xl border-x border-b border-slate-200">
+                        <!-- 모듈 4 -->
+                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">MODULE 04</span>
+                                    <span class="text-xs font-medium text-slate-500">09:30 ~ 12:00 (2.5시간)</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-navy-900 mb-3">민원 응대 문안 및 안내 콘텐츠 제작</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 mb-5">
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>유형별 민원 답변 초안 작성 및 어조(Tone) 최적화</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>복잡한 행정 제도를 시민 눈높이로 쉽게 풀어쓰기</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>홈페이지·카드뉴스용 표준 안내 문구 및 FAQ 도출</li>
+                                </ul>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <span class="text-xs font-bold text-navy-800 block mb-1">실습 및 기대 결과물</span>
+                                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">민원 유형별 표준 응대 매뉴얼 및 시민 안내 FAQ 세트</p>
+                            </div>
+                        </div>
+
+                        <!-- 모듈 5 -->
+                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">MODULE 05</span>
+                                    <span class="text-xs font-medium text-slate-500">13:00 ~ 15:00 (2시간)</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-navy-900 mb-3">비식별 데이터 정리 및 보고 표·시각화</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 mb-5">
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>주관식 설문 응답 및 민원 건의사항 유형별 분류</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>비식별 통계 수치의 시사점 도출 및 비교표 구성</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>엑셀 함수·데이터 정제 보조 프롬프트 활용법</li>
+                                </ul>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <span class="text-xs font-bold text-navy-800 block mb-1">실습 및 기대 결과물</span>
+                                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">설문·통계 분석 요약표 및 보고서 삽입용 시사점 정리</p>
+                            </div>
+                        </div>
+
+                        <!-- 모듈 6 -->
+                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">MODULE 06</span>
+                                    <span class="text-xs font-medium text-slate-500">15:00 ~ 17:30 (2.5시간)</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-navy-900 mb-3">나만의 실무 프롬프트 템플릿 완성</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 mb-5">
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>개인별 주력 담당 업무 기반 반복 워크플로우 분석</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>재사용 가능한 맞춤형 프롬프트 템플릿 설계·검증</li>
+                                    <li class="flex items-start"><span class="text-blue-500 mr-2">•</span>수강생 결과물 상호 피드백 및 강사 1:1 코칭</li>
+                                </ul>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <span class="text-xs font-bold text-navy-800 block mb-1">실습 및 기대 결과물</span>
+                                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">현업 즉시 활용 가능한 개인 맞춤형 프롬프트 북 완성</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 교육 기대 효과 및 완성 결과물 -->
+    <section id="outcomes" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-sm font-bold text-blue-600 tracking-wider uppercase">Expected Outcomes</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    교육 수료 후 달라지는 업무 방식
+                </h2>
+                <p class="mt-3 text-base text-slate-600">
+                    이론 이해에 그치지 않고, 수료 직후 현업에서 활용할 수 있는 구체적인 산출물과 실무 역량을 확보합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- 기대 효과 1 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-soft flex items-start space-x-5">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg">
+                        01
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">행정 문서 및 보고서 초안 작성 시간 단축</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            백지 상태에서 고민하던 사업계획서, 결과보고서, 보도자료의 구조와 초안을 체계적인 프롬프트로 신속하게 도출하고, 실무자는 내용 검증과 의사결정에 집중할 수 있습니다.
+                        </p>
+                        <span class="inline-block text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">완성 결과물: 표준 보고서·보도자료 프롬프트</span>
+                    </div>
+                </div>
+
+                <!-- 기대 효과 2 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-soft flex items-start space-x-5">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg">
+                        02
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">방대한 회의록 및 정책 자료의 신속한 구조화</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            긴 회의 녹취록이나 정책 지침 문서에서 핵심 쟁점, 부서별 협조 사항, 향후 추진 일정을 누락 없이 추출하여 보고용 요약본으로 빠르게 재구성합니다.
+                        </p>
+                        <span class="inline-block text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">완성 결과물: 1페이지 핵심 요약 및 회의록 정리 템플릿</span>
+                    </div>
+                </div>
+
+                <!-- 기대 효과 3 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-soft flex items-start space-x-5">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg">
+                        03
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">일관되고 친절한 민원 응대 및 안내 품질 향상</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            반복되는 민원 질의에 대해 법적·제도적 근거를 명확히 안내하면서도 시민이 이해하기 쉬운 정중한 어조의 답변 초안과 FAQ를 손쉽게 제작합니다.
+                        </p>
+                        <span class="inline-block text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">완성 결과물: 민원 유형별 표준 응대 문안 세트</span>
+                    </div>
+                </div>
+
+                <!-- 기대 효과 4 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-soft flex items-start space-x-5">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg">
+                        04
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">보안 수칙을 준수하는 안전한 AI 업무 체계 확립</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            비식별화 처리 원칙과 환각 검증 절차를 체득하여, 공공기관의 보안 규정을 위반하지 않으면서도 실무 생산성을 높이는 안전한 활용 기준을 갖춥니다.
+                        </p>
+                        <span class="inline-block text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">완성 결과물: 개인 맞춤형 실무 프롬프트 북</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 자주 묻는 질문 (FAQ 아코디언) -->
+    <section id="faq" class="py-20 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-sm font-bold text-blue-600 tracking-wider uppercase">FAQ</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    자주 묻는 질문
+                </h2>
+                <p class="mt-3 text-base text-slate-600">
+                    교육 참여 전 궁금하신 사항을 확인해 보세요.
+                </p>
+            </div>
+
+            <!-- FAQ 아코디언 컨테이너 -->
+            <div class="space-y-3.5" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="border border-slate-200 rounded-2xl bg-slate-50/50 overflow-hidden transition-colors hover:border-blue-300">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" aria-expanded="false">
+                        <span class="flex items-center gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">Q1</span>
+                            <span class="text-base sm:text-lg font-bold text-navy-900">생성형 AI를 처음 사용해 보는 초보자도 수강할 수 있나요?</span>
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/60">
+                                네, 가능합니다. 1일차 첫 모듈에서 생성형 AI의 기본 개념과 프롬프트 작성 원리부터 차근차근 다루며, 강사와 보조 인력이 실습 과정을 단계별로 안내하므로 처음 접하시는 분도 충분히 따라오실 수 있습니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-slate-200 rounded-2xl bg-slate-50/50 overflow-hidden transition-colors hover:border-blue-300">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" aria-expanded="false">
+                        <span class="flex items-center gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">Q2</span>
+                            <span class="text-base sm:text-lg font-bold text-navy-900">개인 노트북을 꼭 지참해야 하나요? 유료 AI 계정이 필요한가요?</span>
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/60">
+                                실습 비중이 70%인 과정이므로 본인이 익숙하게 사용하는 <strong>개인 노트북 지참을 권장</strong>합니다. 노트북 지참이 어려운 경우 대여 가능 여부를 교육 신청 전 공공AI교육운영팀으로 사전 문의해 주시기 바랍니다. 또한 무료 계정으로도 모든 실습이 가능하도록 구성되어 있으며, 사전 준비 사항은 대상자 확정 후 별도 안내해 드립니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-slate-200 rounded-2xl bg-slate-50/50 overflow-hidden transition-colors hover:border-blue-300">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" aria-expanded="false">
+                        <span class="flex items-center gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">Q3</span>
+                            <span class="text-base sm:text-lg font-bold text-navy-900">실습 시 우리 기관의 실제 문서를 가져가서 사용해도 되나요?</span>
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/60">
+                                <strong>공공기관 보안 원칙상 비공개 행정 문서나 개인정보가 포함된 자료는 생성형 AI에 입력할 수 없습니다.</strong> 교육 중에는 교육원에서 제공하는 비식별화된 공공 예제 파일을 사용하며, 이미 외부에 공개된 보도자료·공고문 또는 비식별 처리된 자료에 한해 개별 응용 실습을 진행하실 수 있습니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-slate-200 rounded-2xl bg-slate-50/50 overflow-hidden transition-colors hover:border-blue-300">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" aria-expanded="false">
+                        <span class="flex items-center gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">Q4</span>
+                            <span class="text-base sm:text-lg font-bold text-navy-900">교육비 결제 방법과 세금계산서 발행, 수료증 발급은 어떻게 진행되나요?</span>
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/60">
+                                교육비는 1인당 280,000원(교재, 실습 예제 파일, 중식 포함)이며, 교육 대상자 확정 통보 시 법인카드 결제 및 계좌이체(세금계산서/계산서 발행) 세부 절차를 안내해 드립니다. 총 14시간 중 출석 기준을 충족하여 수료하신 분께는 한국공공디지털교육원 명의의 수료증이 발급됩니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="border border-slate-200 rounded-2xl bg-slate-50/50 overflow-hidden transition-colors hover:border-blue-300">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" aria-expanded="false">
+                        <span class="flex items-center gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">Q5</span>
+                            <span class="text-base sm:text-lg font-bold text-navy-900">한 기관에서 3명 이상 신청할 수도 있나요?</span>
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/60">
+                                다양한 공공기관 실무자의 고른 참여를 위해 <strong>기관별 최대 3명 신청을 권장</strong>하고 있습니다. 추가 인원 참여가 필요한 경우에는 모집 마감 현황에 따라 대기 접수가 가능하므로 공공AI교육운영팀(02-0000-1234)으로 문의해 주시기 바랍니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 최종 교육 신청 CTA 및 문의처 섹션 -->
+    <section id="apply" class="py-20 sm:py-24 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-navy-800/90 border border-white/15 rounded-3xl p-8 sm:p-12 shadow-2xl text-center">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs sm:text-sm font-bold mb-4">
+                    모집 기간: 2026년 4월 1일(수) ~ 4월 24일(금) 18:00 마감
+                </span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-4">
+                    지금 신청하고 공공 실무의 AI 전환을 시작하세요
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                    선착순 30명 정원으로 운영됩니다. 신청 버튼 클릭 시 공식 신청 안내 상태를 확인하실 수 있으며, 단체 문의 및 사전 상담은 아래 운영팀으로 연락해 주세요.
+                </p>
+
+                <!-- 메인 신청 버튼 및 URL 상태 표시 배지 -->
+                <div class="flex flex-col items-center justify-center mb-10">
+                    <button type="button" onclick="handleApplyClick()" class="w-full sm:w-auto inline-flex items-center justify-center px-10 py-4 rounded-xl text-lg font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-cta transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        <span>교육 수강 신청하기</span>
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                    
+                    <!-- 신청 URL 상태 동적 안내 문구 (JS로 자동 제어) -->
+                    <div id="apply-url-status-badge" class="mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs sm:text-sm">
+                        <svg class="w-4 h-4 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="apply-url-status-text">안내: 제공된 자료 내 공식 온라인 신청 URL이 미기재되어 있어 추후 안내 예정입니다.</span>
+                    </div>
+                </div>
+
+                <!-- 담당 부서 및 문의처 카드 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left border-t border-white/10 pt-8">
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <span class="text-xs font-semibold text-blue-300 block mb-1">담당 기관 및 부서</span>
+                        <p class="text-sm sm:text-base font-bold text-white">한국공공디지털교육원</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">공공AI교육운영팀</p>
+                    </div>
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <span class="text-xs font-semibold text-blue-300 block mb-1">전화 문의 및 운영시간</span>
+                        <p class="text-sm sm:text-base font-bold text-white">02-0000-1234</p>
+                        <p class="text-xs text-slate-400 mt-0.5">평일 09:30~17:30 (점심 12:00~13:00 제외)</p>
+                    </div>
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <span class="text-xs font-semibold text-blue-300 block mb-1">이메일 문의</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-sm sm:text-base font-bold text-white truncate" id="contact-email-display">ai-edu@kpdi-example.or.kr</p>
+                            <button type="button" onclick="copyEmail()" class="flex-shrink-0 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-medium text-blue-200 transition-colors cursor-pointer">
+                                복사
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">단체 수강 및 사전 문의 접수</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. 푸터 (Footer) -->
+    <footer class="bg-navy-950 text-slate-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center space-x-2 text-white font-bold text-base mb-2">
+                        <span>한국공공디지털교육원</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-sm font-medium text-blue-300">공공AI교육운영팀</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        교육장 위치: 서울 중구 세종대로 교육센터 3층 제2강의실
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        문의: 02-0000-1234 · ai-edu@kpdi-example.or.kr (평일 09:30~17:30, 점심시간 12:00~13:00 제외)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
+                    <a href="#about" class="hover:text-white transition-colors">교육 소개</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#schedule" class="hover:text-white transition-colors">일정 안내</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#curriculum" class="hover:text-white transition-colors">커리큘럼</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#faq" class="hover:text-white transition-colors">자주 묻는 질문</a>
+                    <span class="text-slate-700">|</span>
+                    <button type="button" onclick="openInfoModal('privacy')" class="text-slate-300 hover:text-white underline underline-offset-4 cursor-pointer">
+                        개인정보 처리 안내 (정보 확인 필요)
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 한국공공디지털교육원. All rights reserved.</p>
+                <p>본 페이지는 제공된 교육 안내 자료를 기반으로 제작되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 플로팅 상단 이동 버튼 -->
+    <button id="scroll-top-btn" type="button" aria-label="페이지 최상단으로 이동" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-navy-800 hover:bg-blue-600 text-white shadow-lg border border-white/15 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <!-- 안내 모달 (alert 대체용 커스텀 메시지 박스) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-2.5">
+                    <div id="modal-icon-bg" class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 id="modal-title" class="text-lg font-bold text-navy-900">교육 신청 안내</h3>
+                </div>
+                <button type="button" onclick="closeModal()" aria-label="닫기" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modal-body" class="text-sm text-slate-600 leading-relaxed space-y-3 mb-6">
+                <!-- 동적 내용 삽입 -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-end">
+                <button type="button" onclick="closeModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 transition-colors cursor-pointer">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 (이메일 복사 등) -->
+    <div id="toast-msg" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-navy-900 text-white text-sm font-medium shadow-xl border border-white/15 opacity-0 pointer-events-none transition-opacity duration-300">
+        문의 이메일 주소가 클립보드에 복사되었습니다.
+    </div>
+
+    <!-- 인터랙션 스크립트 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 신청 URL 상태 초기화
+            initApplyUrlState();
+
+            // 2. 모바일 햄버거 메뉴 제어
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-menu-open');
+            const iconClose = document.getElementById('icon-menu-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 3. FAQ 아코디언 기능 (클릭 및 키보드 접근성)
+            const faqBtns = document.querySelectorAll('.faq-btn');
+            faqBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+
+                    // 현재 항목 토글
+                    btn.setAttribute('aria-expanded', !isExpanded);
+                    if (!isExpanded) {
+                        content.classList.add('active');
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        content.classList.remove('active');
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+
+            // 4. 스크롤 감지 (상단 이동 버튼 표시)
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                    scrollTopBtn.classList.add('opacity-100');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                    scrollTopBtn.classList.remove('opacity-100');
+                }
+            });
+
+            // 5. ESC 키로 모달 닫기
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+
+        // 신청 URL 설정 여부에 따른 상태 표시 업데이트
+        function initApplyUrlState() {
+            const statusBadge = document.getElementById('apply-url-status-badge');
+            const statusText = document.getElementById('apply-url-status-text');
+            if (!statusBadge || !statusText) return;
+
+            if (COURSE_CONFIG.applyUrl && COURSE_CONFIG.applyUrl.trim() !== "") {
+                statusBadge.className = "mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm";
+                statusText.textContent = "공식 온라인 신청 페이지가 연결되어 있습니다. 클릭 시 신청 화면으로 이동합니다.";
+            } else {
+                statusBadge.className = "mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs sm:text-sm";
+                statusText.textContent = "신청 URL 미설정: 제공된 자료에 신청 링크가 없어 추후 안내 예정입니다.";
+            }
+        }
+
+        // 교육 신청 버튼 클릭 핸들러
+        function handleApplyClick() {
+            const url = COURSE_CONFIG.applyUrl ? COURSE_CONFIG.applyUrl.trim() : "";
+            if (url !== "") {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } else {
+                openInfoModal('apply-missing');
+            }
+        }
+
+        // 커리큘럼 일자별 탭 필터링
+        function filterCurriculum(day) {
+            const day1Block = document.getElementById('block-day1');
+            const day2Block = document.getElementById('block-day2');
+            const tabs = document.querySelectorAll('.curr-tab');
+
+            // 탭 스타일 초기화
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+                tab.classList.add('bg-slate-100', 'text-slate-600');
+                tab.setAttribute('aria-selected', 'false');
+            });
+
+            // 선택된 탭 활성화
+            const activeTab = document.getElementById(`tab-${day}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-slate-100', 'text-slate-600');
+                activeTab.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+                activeTab.setAttribute('aria-selected', 'true');
+            }
+
+            // 블록 표시 제어
+            if (day === 'all') {
+                day1Block.classList.remove('hidden');
+                day2Block.classList.remove('hidden');
+            } else if (day === 'day1') {
+                day1Block.classList.remove('hidden');
+                day2Block.classList.add('hidden');
+            } else if (day === 'day2') {
+                day1Block.classList.add('hidden');
+                day2Block.classList.remove('hidden');
+            }
+        }
+
+        // 커스텀 안내 모달 열기 (alert 대체)
+        function openInfoModal(type) {
+            const modal = document.getElementById('custom-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            if (type === 'apply-missing') {
+                title.textContent = "공식 신청 링크 안내 (추후 안내)";
+                body.innerHTML = `
+                    <p class="font-semibold text-navy-900">현재 교육 안내 자료 내 온라인 신청 URL이 등록되지 않은 상태입니다.</p>
+                    <p>모집 기간(<strong>2026년 4월 1일 ~ 4월 24일 18:00</strong>)에 맞춘 공식 신청 페이지 주소는 추후 안내될 예정이며, 사전 신청 문의는 아래 운영팀으로 연락해 주시기 바랍니다.</p>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-1 mt-2">
+                        <p><strong class="text-navy-900">담당 부서:</strong> ${COURSE_CONFIG.organizer} ${COURSE_CONFIG.department}</p>
+                        <p><strong class="text-navy-900">전화 문의:</strong> ${COURSE_CONFIG.contactPhone}</p>
+                        <p><strong class="text-navy-900">이메일:</strong> ${COURSE_CONFIG.contactEmail}</p>
+                        <p class="text-slate-500 text-xs">(${COURSE_CONFIG.contactHours})</p>
+                    </div>
+                `;
+            } else if (type === 'privacy') {
+                title.textContent = "개인정보 처리 안내 (정보 확인 필요)";
+                body.innerHTML = `
+                    <p>제공된 교육 안내 자료에는 별도의 개인정보 처리방침 전문 또는 링크가 포함되어 있지 않습니다.</p>
+                    <p>실제 교육 신청 접수 시 수집되는 개인정보 항목 및 보유 기간에 관한 상세 안내는 <strong>한국공공디지털교육원 공공AI교육운영팀(${COURSE_CONFIG.contactPhone})</strong>을 통해 확인하실 수 있습니다.</p>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // 모달 닫기
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 이메일 복사 유틸리티 (iFrame 환경 호환)
+        function copyEmail() {
+            const email = COURSE_CONFIG.contactEmail;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("문의 이메일 주소(" + email + ")가 복사되었습니다.");
+            } catch (err) {
+                showToast("이메일 복사에 실패했습니다. 직접 선택해 복사해 주세요.");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 토스트 알림 표시
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
